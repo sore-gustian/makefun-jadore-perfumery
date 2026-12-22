@@ -22,6 +22,10 @@ Patch test one drop on your inner forearm, wait 24 hours, and skip it if skin re
 
 def main() -> None:
     assert 1 <= len(RECIPE) <= 900, len(RECIPE)
+    # The cure time and the patch test are the two steps a beginner is
+    # most likely to skip, so guard them explicitly before writing.
+    assert "macerate 21 days" in RECIPE
+    assert "Patch test" in RECIPE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(RECIPE + "\n")
